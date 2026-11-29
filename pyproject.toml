@@ -1,6 +1,6 @@
 [project]
 name = "crypto-ingestion-platform"
-version = "0.1.0"
+version = "0.2.0"
 description = "A distributed platform for ingesting, processing, storing, and serving cryptocurrency market data."
 readme = "README.md"
 authors = [

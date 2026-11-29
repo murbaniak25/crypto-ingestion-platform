@@ -87,10 +87,10 @@ uv run pytest
 - [x] Configure project dependencies
 
 **Database**
-- [ ] Set up PostgreSQL with Docker Compose
-- [ ] Design database schema
-- [ ] Implement SQLAlchemy models
-- [ ] Configure Alembic migrations
+- [x] Set up PostgreSQL with Docker Compose
+- [x] Design database schema
+- [x] Implement SQLAlchemy models
+- [x] Configure Alembic migrations
 
 **Backend API**
 - [ ] Implement REST API with FastAPI
