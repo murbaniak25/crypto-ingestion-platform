@@ -16,7 +16,7 @@ url = URL.create(
 
 engine = create_async_engine(url)
 
-async_session = async_sessionmaker(engine=engine)
+async_session = async_sessionmaker(bind=engine, expire_on_commit=False)
 
 
 async def get_db():
