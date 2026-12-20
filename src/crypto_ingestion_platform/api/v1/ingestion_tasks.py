@@ -26,6 +26,6 @@ async def create_task(
     return await create_task_service(db=db, task=task)
 
 
-@router.get("/{id}", response_model=IngestionTaskResponse)
+@router.get("/{uuid}", response_model=IngestionTaskResponse)
 async def get_task(uuid: UUID, db: Annotated[AsyncSession, Depends(get_db)]):
     return await get_task_service(db=db, uuid=uuid)

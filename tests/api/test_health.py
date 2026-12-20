@@ -1,8 +1,9 @@
-from fastapi.testclient import TestClient
-from crypto_ingestion_platform.main import app
+import pytest
+from httpx import AsyncClient
 
-def test_health_returns_200():
-    client = TestClient(app)
-    response = client.get("/api/v1/health/")
+
+@pytest.mark.anyio
+async def test_health_returns_200(client: AsyncClient):
+    response = await client.get("/api/v1/health/")
     assert response.status_code == 200
-    assert response.json() == {'message': 'OK'}
+    assert response.json() == {"message": "OK"}

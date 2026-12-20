@@ -1,9 +1,12 @@
+import os
+
 from sqlalchemy.engine import URL
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.pool.impl import NullPool
 
 from crypto_ingestion_platform.config import Settings
 
-settings = Settings()
+settings = Settings(_env_file=os.getenv("APP_ENV_FILE", ".env"))
 
 url = URL.create(
     drivername="postgresql+asyncpg",
@@ -14,7 +17,7 @@ url = URL.create(
     database=settings.POSTGRES_DB,
 )
 
-engine = create_async_engine(url)
+engine = create_async_engine(url, poolclass=NullPool)
 
 async_session = async_sessionmaker(bind=engine, expire_on_commit=False)
 

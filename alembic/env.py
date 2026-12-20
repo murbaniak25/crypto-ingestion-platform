@@ -7,7 +7,6 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 
-import crypto_ingestion_platform.db.models
 from crypto_ingestion_platform.db.base import Base
 from crypto_ingestion_platform.db.session import url
 
@@ -35,9 +34,9 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = config.get_main_option("sqlalchemy.url")
+    url_mig = config.get_main_option("sqlalchemy.url")
     context.configure(
-        url=url,
+        url=url_mig,
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},

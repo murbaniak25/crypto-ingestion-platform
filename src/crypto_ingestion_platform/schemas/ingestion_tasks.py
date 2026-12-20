@@ -18,6 +18,7 @@ class IngestionTaskRequest(BaseModel):
             raise ValueError("Start time must be before end time")
         return self
 
+
 class IngestionTaskResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
