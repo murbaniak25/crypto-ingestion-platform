@@ -93,7 +93,7 @@ uv run pytest
 - [x] Configure Alembic migrations
 
 **Backend API**
-- [ ] Implement REST API with FastAPI
+- [x] Implement REST API with FastAPI
 - [ ] Implement ingestion task management
 - [ ] Add JWT authentication and RBAC
 
