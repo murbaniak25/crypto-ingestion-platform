@@ -24,6 +24,7 @@ async def get_candles(
     if start >= end:
         raise HTTPException(status_code=422, detail="start must be earlier then end")
 
-    return await fetch_candles(
+    candles = await fetch_candles(
         db=db, symbol=symbol, interval=interval, start=start, end=end, limit=limit
     )
+    return candles

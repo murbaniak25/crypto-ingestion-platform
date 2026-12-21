@@ -1,7 +1,7 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from crypto_ingestion_platform.db.session import get_db
@@ -28,4 +28,7 @@ async def create_task(
 
 @router.get("/{uuid}", response_model=IngestionTaskResponse)
 async def get_task(uuid: UUID, db: Annotated[AsyncSession, Depends(get_db)]):
-    return await get_task_service(db=db, uuid=uuid)
+    task = await get_task_service(db=db, uuid=uuid)
+    if task is None:
+        raise HTTPException(status_code=404, detail="Task not found")
+    return task

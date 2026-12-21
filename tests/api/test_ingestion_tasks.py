@@ -1,3 +1,4 @@
+import uuid
 from uuid import UUID
 
 import pytest
@@ -95,3 +96,10 @@ async def test_create_task_valid_input(client: AsyncClient):
     assert get_response.json()["id"] == task_id
     assert get_response.json()["symbol"] == "BTCUSDT"
     assert get_response.json()["status"] == "pending"
+
+
+@pytest.mark.anyio
+async def test_get_ingestion_task_wrong_id(client: AsyncClient):
+    task_id = uuid.uuid4()
+    response = await client.get(f"/api/v1/ingestion_tasks/{task_id}")
+    assert response.status_code == 404
